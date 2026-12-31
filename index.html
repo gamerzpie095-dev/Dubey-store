@@ -93,8 +93,8 @@ input,select{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border-r
 <div class="card" onclick="showPlans('Social Media')">📸<br>SOCIAL MEDIA</div>
 <div class="card" onclick="showPlans('Game')">🎮<br>GAME</div>
 </div>
-<button onclick="showHistory()">Order History</button>
-<button onclick="logout()">Logout</button>
+<button onclick="showHistory()">ORDER HISTORY</button>
+<button onclick="logout()">LOGOUT</button>
 <div id="adminBox" class="box hidden">
 <h3>Admin Panel</h3>
 <input id="searchCode" placeholder="User ID likho, eg DS1001">
@@ -163,8 +163,8 @@ loadUser();
 function showPlans(cat){
 content.innerHTML="<h2>"+cat+"</h2>"+PLANS.filter(p=>p.cat===cat).map((p,i)=>
 `<div class="plan"><b>${p.name}</b><div class="price">₹${p.price}</div>
-<button onclick='selectPlan(${JSON.stringify(p)})'>Select Karo</button></div>`).join("")+
-`<button onclick="content.innerHTML=''">Wapas</button>`;
+<button onclick='selectPlan(${JSON.stringify(p)})'>SELECT PLAN</button></div>`).join("")+
+`<button onclick="content.innerHTML=''">BACK</button>`;
 window.scrollTo(0,document.body.scrollHeight);
 }
 
@@ -175,11 +175,11 @@ else if(p.cat==="Social Media")extra=`<input id="f1" placeholder="Username / Pro
 else if(p.cat==="Game")extra=`<input id="f1" placeholder="Game UID">`;
 else extra=`<input id="f1" placeholder="Apna Email / ID">`;
 content.innerHTML=`<div class="box"><h3>${p.name}</h3><div class="price">₹${p.price}</div>${extra}
-<p>Payment is UPI pe karo:</p><b>${UPI_ID}</b>
-<p class="small">QR photo baad me yaha lagegi</p>
-<input id="utr" placeholder="Payment ke baad UTR Number">
-<label>Payment Screenshot</label><input id="shot" type="file" accept="image/*">
-<button onclick="submitOrder()">Order Submit Karo</button>
+<p>UPI ID 👇:</p><b>${UPI_ID}</b>
+<p class="small">PAY ON UPI OR SCAN AND PAY AND SEND SCREENSHOT</p>
+<input id="utr" placeholder="WRITE UTR NUMBER">
+<label> PAY ON QR AND SEND SCREENSHOT</label><input id="shot" type="file" accept="image/*">
+<button onclick="submitOrder()">AFTER PAYMENT CLICK HERE</button>
 <p id="orderMsg" class="small"></p></div>`;
 }
 function sendTelegram(msg){
@@ -201,13 +201,13 @@ let {error}=await db.storage.from("screenshots").upload(path,file);
 if(error){orderMsg.innerText=error.message;return;}
 url=db.storage.from("screenshots").getPublicUrl(path).data.publicUrl;
 }
-let {error}=await db.from("orders").insert({user_id:currentUser.id,user_code:profile.user_code,category:selected.cat,plan_name:selected.name,price:selected.price,details:details,utr:utr.value,screenshot_url:url,status:"Pending"});
-orderMsg.innerText=error?error.message:"Order mil gaya. Status: Pending";
+let {error}=await db.from("orders").insert({user_id:currentUser.id,user_code:profile.user_code,category:selected.cat,plan_name:selected.name,price:selected.price,details:details,utr:utr.value,screenshot_url:url,status:"CHECK MAIL"});
+orderMsg.innerText=error?error.message:"ORDER DETAILS SEND TO YOUR EMAIL";
 if(!error) sendTelegram("🔔 New Order!\nNaam: "+profile.name+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nPlan: "+selected.name+" ₹"+selected.price+"\nDetails: "+details+"\nUTR: "+utr.value);
 }
 async function showHistory(){
 let {data}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
-content.innerHTML="<h2>Mere Orders</h2>"+(data||[]).map(o=>`<div class="plan"><b>${o.plan_name}</b><br>₹${o.price} | ${o.details}<br>UTR: ${o.utr}<br>Status: <b>${o.status}</b></div>`).join("");
+content.innerHTML="<h2>MY ORDER</h2>"+(data||[]).map(o=>`<div class="plan"><b>${o.plan_name}</b><br>₹${o.price} | ${o.details}<br>UTR: ${o.utr}<br>Status: <b>${o.status}</b></div>`).join("");
 }
 
 async function searchUser(){
@@ -254,15 +254,15 @@ content.innerHTML="<h2>"+cat+"</h2><div class='box' style='text-align:center'><h
 window.scrollTo(0,document.body.scrollHeight);return;
 }
 if(!op){
-content.innerHTML="<h2>Recharge</h2><p>Apna operator chuno:</p>"
-+"<button onclick=\"showPlans('Recharge','Airtel')\" style='background:#e40000;color:#fff;font-size:22px;font-weight:bold;padding:18px'>AIRTEL</button>"
-+"<button onclick=\"showPlans('Recharge','Jio')\" style='background:#0a2885;color:#fff;font-size:22px;font-weight:bold;padding:18px'>JIO</button>"
-+"<button onclick=\"showPlans('Recharge','Vi')\" style='background:#ffc600;color:#e40000;font-size:22px;font-weight:bold;padding:18px'>Vi</button>"
+content.innerHTML="<h2>Recharge</h2><p>SELECT OPERATOR:</p>"
++"<button onclick=\"showPlans('Recharge','Airtel')\" style='background:#e40000;color:#fff;font-size:22px;font-weight:bold;padding:18px'>AIRTEL</BUTTON>"
++"<button onclick=\"showPlans('Recharge','Jio')\" style='background:#0a2885;color:#fff;font-size:22px;font-weight:bold;padding:18px'>JIO</BUTTON>"
++"<button onclick=\"showPlans('Recharge','Vi')\" style='background:#ffc600;color:#e40000;font-size:22px;font-weight:bold;padding:18px'>Vi</BUTTON>"
 +"<button onclick=\"content.innerHTML=''\">BACK</BUTTON>";
 window.scrollTo(0,document.body.scrollHeight); RETURN;
 }
 content.innerHTML="<h2>"+op+" Recharge Plans</h2>"
-+PLANS.filter(p=>p.op===op).map(p=>`<div class="plan"><b>${p.name}</b><p class="small">Validity: ${p.validity} | Data: ${p.data} | Calls: ${p.calls}</p><div class="price">₹${p.price} <s style="color:#888;font-size:15px">₹${p.mrp}</s> <span style="color:green;font-size:15px">₹8 OFF</span></div><button onclick='selectPlan(${JSON.stringify(p)})'>Select Karo</button></div>`).join("")
++PLANS.filter(p=>p.op===op).map(p=>`<div class="plan"><b>${p.name}</b><p class="small">Validity: ${p.validity} | Data: ${p.data} | Calls: ${p.calls}</p><div class="price">₹${p.price} <s style="color:#888;font-size:15px">₹${p.mrp}</s> <span style="color:green;font-size:15px">₹8 OFF</span></div><button onclick='selectPlan(${JSON.stringify(p)})'>SELECT YOUR PLAN</BUTTON></div>`).join("")
 +"<p class='small'>Note: Recharge benefits operator aur circle pe depend karte hain.</p>"
 +"<button onclick=\"showPlans('Recharge')\">BACK</BUTTON>";
 window.scrollTo(0,document.body.scrollHeight);
@@ -297,7 +297,7 @@ const m=box.innerText.match(/Price[^₹]*₹\s*(\d+)/i);
 if(!m||qr.dataset.amt===m[1])return;
 const amt=m[1];
 qr.dataset.amt=amt;
-const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("DUBEY STORE")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey STORE RECHARGE");
+const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("DUBEY STORE")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("DUBEY STORE RECHARGE");
 qr.querySelector("img").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi);
 qr.querySelector("p").innerHTML="<b>QR SCAN QR ₹"+amt+" PAY </b>";
 const a=qr.querySelector("a");a.href=upi;a.querySelector("BUTTON").innerText="SELECT YOUR UPI APP₹"+amt;
@@ -317,7 +317,7 @@ qr.dataset.fixed=amt;
 const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
 qr.querySelector("img").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi);
 qr.querySelector("p").innerHTML="<b>QR Scan Karke ₹"+amt+" Pay Karo</b>";
-const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="UPI App Se Pay Karo ₹"+amt;
+const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="SELECT UPI APP AND PAY ₹"+amt;
 },500);
 </script>
 <script>
@@ -326,10 +326,10 @@ const qr=document.getElementById("upiQr");
 if(!qr||!selected||qr.dataset.final==selected.price)return;
 const amt=selected.price;
 qr.dataset.final=amt;
-const upi="upi://pay?pa="+UPI_ID+"&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
+const upi="upi://pay?pa="+UPI_ID+"&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("DUBEY STORE RECHARGE");
 qr.querySelector("img").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi);
-qr.querySelector("p").innerHTML="<b>QR Scan Karke ₹"+amt+" Pay Karo</b>";
-const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="UPI App Se Pay Karo ₹"+amt;
+qr.querySelector("p").innerHTML="<b>QR SCAN AND₹"+amt+" PAY</b>";
+const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="SELECT UPI APP AND PAY₹"+amt;
 const file=document.querySelector("#content input[type=file]");
 if(file)file.before(qr);
 },300);
