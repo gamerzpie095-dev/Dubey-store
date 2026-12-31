@@ -117,19 +117,7 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let isSignup=false, currentUser=null, profile=null, selected=null;
 
 const PLANS=[
-{cat:"Subscription",name:"Netflix 1 Month",price:149},
-{cat:"Subscription",name:"Prime Video 1 Month",price:99},
-{cat:"Subscription",name:"YouTube Premium 1 Month",price:79},
-{cat:"Recharge",name:"Airtel Recharge",price:239},
-{cat:"Recharge",name:"Jio Recharge",price:239},
-{cat:"Recharge",name:"Vi Recharge",price:239},
-{cat:"Social Media",name:"Instagram Followers 1000",price:99},
-{cat:"Social Media",name:"Instagram Likes 1000",price:49},
-{cat:"Social Media",name:"YouTube Subscribers 1000",price:299},
-{cat:"Game",name:"BGMI UC",price:75},
-{cat:"Game",name:"Free Fire Diamonds",price:80},
-{cat:"Game",name:"PUBG UC",price:75}
-];
+  {
 
 function toggleAuth(){isSignup=!isSignup;
 authTitle.innerText=isSignup?"Sign Up":"Login";
@@ -203,7 +191,7 @@ url=db.storage.from("screenshots").getPublicUrl(path).data.publicUrl;
 }
 let {error}=await db.from("orders").insert({user_id:currentUser.id,user_code:profile.user_code,category:selected.cat,plan_name:selected.name,price:selected.price,details:details,utr:utr.value,screenshot_url:url,status:"CHECK MAIL"});
 orderMsg.innerText=error?error.message:"ORDER DETAILS SEND TO YOUR EMAIL";
-if(!error) sendTelegram("🔔 New Order!\nNaam: "+profile.name+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nPlan: "+selected.name+" ₹"+selected.price+"\nDetails: "+details+"\nUTR: "+utr.value);
+if(!error) sendTelegram("🔔 New Order!\nName: "+profile.name+"\nEmail: "+(profile.email||"-")+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nCategory: "+(selected.category||selected.name)+"\nOperator: "+(document.getElementById("opSelect").value||"-")+"\nRecharge Number: "+(document.getElementById("rechargeNo").value||"-")+"\nPlan: "+(document.getElementById("planSelect").value||selected.name+" ₹"+selected.price)+"\nDetails: "+details.value+"\nUTR: "+utr.value);;
 }
 async function showHistory(){
 let {data}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
@@ -219,35 +207,37 @@ adminResult.innerHTML=`<p><b>${u.user_code}</b><br>${u.name}<br>${u.email}<br>${
 }
 
 async function logout(){await db.auth.signOut();location.reload();}
+</script><script>
+const plans={
+Airtel:["₹299 Plan - ₹291 - 28 Days - 1GB/Day","₹349 Plan - ₹341 - 28 Days - 1.5GB/Day","₹379 Plan - ₹371 - 1 Month - 2GB/Day","₹899 Plan - ₹891 - 84 Days - 1.5GB/Day","₹979 Plan - ₹971 - 84 Days - 2GB/Day","₹3599 Plan - ₹3591 - 365 Days - 2GB/Day"],
+Jio:["₹319 Plan - ₹311 - 1 Month - 1.5GB/Day","₹349 Plan - ₹341 - 28 Days - 2GB/Day","₹749 Plan - ₹741 - 72 Days - 2GB/Day + 20GB","₹899 Plan - ₹891 - 90 Days - 2GB/Day + 20GB","₹1029 Plan - ₹1021 - 84 Days - 2GB/Day","₹3599 Plan - ₹3591 - 365 Days - 2.5GB/Day"],
+Vi:["₹299 Plan - ₹291 - 28 Days - 1GB/Day","₹349 Plan - ₹341 - 28 Days - 1.5GB/Day","₹365 Plan - ₹357 - 28 Days - 2GB/Day","₹599 Plan - ₹591 - 56 Days - 1.5GB/Day","₹899 Plan - ₹891 - 84 Days - 1.5GB/Day","₹979 Plan - ₹971 - 84 Days - 2GB/Day"],
+BSNL:["₹225 Plan - ₹217 - 30 Days - 2.5GB/Day","₹299 Plan - ₹291 - 30 Days - 3GB/Day","₹485 Plan - ₹477 - 72 Days - 2GB/Day"]
+};
+let box=document.createElement("div");
+box.innerHTML=`
+<p style="color:#f5c518;font-weight:bold;margin:15px 0 8px;">📱 Recharge Details (Only for Recharge)</p>
+<select id="opSelect" style="width:100%;padding:12px;margin-bottom:10px;border-radius:10px;">
+<option value="">Select Operator</option>
+<option>Airtel</option><option>Jio</option><option>Vi</option><option>BSNL</option>
+</select>
+<select id="planSelect" style="width:100%;padding:12px;margin-bottom:10px;border-radius:10px;">
+<option value="">Select Operator First</option>
+</select>
+<input id="rechargeNo" type="tel" maxlength="10" placeholder="Enter Mobile Number for Recharge" style="width:100%;padding:12px;margin-bottom:10px;border-radius:10px;box-sizing:border-box;">`;
+details.parentNode.insertBefore(box,details);
+opSelect.onchange=function(){
+planSelect.innerHTML='<option value="">Select Plan</option>';
+(plans[this.value]||[]).forEach(p=>{
+let o=document.createElement("option");o.textContent=p;o.value=p;planSelect.appendChild(o);
+});
+};
 </script>
 </body>
 </html>
 <script>
 PLANS.length=0;
-PLANS.push(
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹199 Plan",price:191,mrp:199,validity:"28 Days",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹219 Plan",price:211,mrp:219,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹349 Plan",price:341,mrp:349,validity:"28 Days",data:"1.5GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹379 Plan",price:371,mrp:379,validity:"28 Days",data:"2GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹399 Plan",price:391,mrp:399,validity:"28 Days",data:"2.5GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹449 Plan",price:441,mrp:449,validity:"28 Days",data:"4GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Airtel",name:"Airtel ₹979 Plan",price:971,mrp:979,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹239 Plan",price:231,mrp:239,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹299 Plan",price:291,mrp:299,validity:"28 Days",data:"1.5GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹319 Plan",price:311,mrp:319,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹349 Plan",price:341,mrp:349,validity:"28 Days",data:"2GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹579 Plan",price:571,mrp:579,validity:"56 Days",data:"1.5GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹629 Plan",price:621,mrp:629,validity:"56 Days",data:"2GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹799 Plan",price:791,mrp:799,validity:"84 Days",data:"1.5GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Jio",name:"Jio ₹859 Plan",price:851,mrp:859,validity:"84 Days",data:"2GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹185 Plan",price:177,mrp:185,validity:"As per plan",data:"As per plan",calls:"As per plan"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹224 Plan",price:216,mrp:224,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹232 Plan",price:224,mrp:232,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹345 Plan",price:337,mrp:345,validity:"30 Days",data:"25GB Total",calls:"Unlimited"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹379 Plan",price:371,mrp:379,validity:"1 Month",data:"2GB/Day",calls:"Unlimited"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹470 Plan",price:462,mrp:470,validity:"84 Days",data:"Voice Only",calls:"Unlimited"},
-{cat:"Recharge",op:"Vi",name:"Vi ₹1849 Plan",price:1841,mrp:1849,validity:"365 Days",data:"Voice Only",calls:"Unlimited"}
-);
+
 function showPlans(cat,op){
 if(cat!=="Recharge"){
 content.innerHTML="<h2>"+cat+"</h2><div class='box' style='text-align:center'><h3>🚀 Coming Soon</h3><p>YOUR SELECTED SECTION ADD SOON.</p></div><button onclick=\"content.innerHTML=''\">BACK</BUTTON>";
