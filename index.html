@@ -40,10 +40,10 @@ input,select{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px 
 
 <div id="authBox"><div class="auth">
 <h2 id="authTitle">Login</h2>
-<input id="name" placeholder="Full Name" class="hidden">
-<input id="phone" placeholder="Phone / WhatsApp Number" class="hidden">
-<input id="email" placeholder="Email ID">
-<input id="password" type="password" placeholder="Password (Minimum 6 Characters)">
+<<input id="fullName" placeholder="Full Name" class="hidden">
+<input id="phoneNo" placeholder="Phone / WhatsApp Number" class="hidden">
+<input id="emailId" placeholder="Email ID">
+<input id="pass" type="password" placeholder="Password (Minimum 6 Characters)">
 <button onclick="authAction()" id="authBtn">Login</button>
 <p class="small" onclick="toggleAuth()" style="cursor:pointer;color:#ffc107" id="toggleText">No Account? Sign Up</p>
 <p id="authMsg" class="small"></p>
@@ -93,13 +93,13 @@ isSignup=!isSignup;
 authTitle.innerText=isSignup?"Sign Up":"Login";
 authBtn.innerText=isSignup?"Sign Up":"Login";
 toggleText.innerText=isSignup?"Already Have an Account? Login":"No Account? Sign Up";
-name.classList.toggle("hidden",!isSignup);
-phone.classList.toggle("hidden",!isSignup);
+fullName.classList.toggle("hidden",!isSignup);
+phoneNo.classList.toggle("hidden",!isSignup);
 }
 async function authAction(){
-let em=email.value.trim(),ps=password.value;
+let em=emailId.value.trim(),ps=pass.value;
 if(isSignup){
-localStorage.setItem("pendingProfile",JSON.stringify({name:name.value,phone:phone.value,email:em}));
+localStorage.setItem("pendingProfile",JSON.stringify({name:fullName.value,phone:phoneNo.value,email:em}));
 let{error}=await db.auth.signUp({email:em,password:ps});
 authMsg.innerText=error?error.message:"Sign Up Successful. Please Login.";
 if(!error)toggleAuth();
