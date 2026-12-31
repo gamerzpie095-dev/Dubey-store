@@ -143,7 +143,7 @@ function sendTelegram(msg){
   });
   }
 async function submitOrder(){
->.  orderMsg.innerText="ORDER DETAILS HAS BEEN SEND PLS WAIT...";
+  orderMsg.innerText="ORDER DETAILS HAS BEEN SEND PLS WAIT...";
 let details=(document.getElementById("f1")?.value||"")+" "+(document.getElementById("f2")?.value||"");
 let file=shot.files[0], url="";
 if(file){
@@ -154,7 +154,7 @@ url=db.storage.from("screenshots").getPublicUrl(path).data.publicUrl;
 }
 let {error}=await db.from("orders").insert({user_id:currentUser.id,user_code:profile.user_code,category:selected.cat,plan_name:selected.name,price:selected.price,details:details,utr:utr.value,screenshot_url:url,status:"Pending"});
 orderMsg.innerText=error?error.message:"Order mil gaya. Status: Pending";
-}if(!error) sendTelegram("🔔 New Order!\nNaam: "+profile.name+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nPlan: "+selected.name+" ₹"+selected.price+"\nDetails: "+details+"\nUTR: "+utr.value);
+if(!error) sendTelegram("🔔 New Order!\nNaam: "+profile.name+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nPlan: "+selected.name+" ₹"+selected.price+"\nDetails: "+details+"\nUTR: "+utr.value);
 
 async function showHistory(){
 let {data}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
