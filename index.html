@@ -220,6 +220,51 @@ async function logout(){await db.auth.signOut();location.reload();}
 #supportMenu.show{display:block}
 #supportMenu a{display:block;padding:14px 18px;color:#111;text-decoration:none;font-size:15px;font-weight:600;border-bottom:1px solid #eee}
 #supportMenu a:active{background:#f0f0f0}
+  <div id="noticePop">
+  <div id="noticeCard">
+    <button id="noticeClose" onclick="closeNotice()">✕</button>
+    <h2>⚠️ IMPORTANT NOTICE</h2>
+    <p>This website provides you service in a cheap, safe and secure 🔐 way. No scam. If you face any problem in future, contact our Help &amp; Support.</p>
+    <hr>
+    <p>Ye website aapko saste, safe aur secure 🔐 tarike se service deti hai. Koi scam nahi hai. Future me koi problem aaye to hamare Help &amp; Support se sampark karein.</p>
+    <div id="noticeTimer"></div>
+  </div>
+</div>
+<style>
+#noticePop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;align-items:center;justify-content:center;padding:20px;font-family:sans-serif}
+#noticeCard{background:#fff;border-radius:18px;padding:24px 20px;max-width:380px;width:100%;position:relative;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#noticeCard h2{color:#d32f2f;margin:0 0 14px;font-size:21px}
+#noticeCard p{color:#222;font-size:15px;line-height:1.55;margin:10px 0}
+#noticeClose{position:absolute;top:10px;right:12px;background:#eee;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:bold;cursor:pointer}
+#noticeClose:disabled{opacity:.35;cursor:not-allowed}
+#noticeTimer{color:#888;font-size:13px;margin-top:8px;min-height:16px}
+</style>
+<script>
+function closeNotice(){
+  document.getElementById('noticePop').style.display='none';
+  localStorage.setItem('dubeyNoticeSeen','1');
+}
+window.addEventListener('load',function(){
+  var loggedIn=false;
+  for(var i=0;i<localStorage.length;i++){
+    if(localStorage.key(i).indexOf('auth-token')>-1){loggedIn=true;}
+  }
+  if(!loggedIn) return;
+  document.getElementById('noticePop').style.display='flex';
+  var btn=document.getElementById('noticeClose');
+  var timer=document.getElementById('noticeTimer');
+  if(!localStorage.getItem('dubeyNoticeSeen')){
+    var sec=5;
+    btn.disabled=true;
+    timer.textContent='Please wait '+sec+' sec...';
+    var iv=setInterval(function(){
+      sec--;
+      if(sec<=0){clearInterval(iv);btn.disabled=false;timer.textContent='';}
+      else{timer.textContent='Please wait '+sec+' sec...';}
+    },1000);
+  }
+});
+</script>
 </style>
 </body>
 </html>
