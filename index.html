@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUBEY STORE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f0f14;color:#fff}
+header{padding:18px;text-align:center;background:#171722;position:sticky;top:0}
+h1{margin:0;color:#ffc107;letter-spacing:2px}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1d1d2b;padding:28px 10px;border-radius:16px;text-align:center;font-size:20px;cursor:pointer;border:1px solid #333}
+.plan,.box{background:#1d1d2b;padding:16px;border-radius:14px;margin:12px 0;border:1px solid #333}
+button{background:#ffc107;color:#000;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px;font-size:16px}
+input,select{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#111;color:#fff;font-size:16px}
+#authBox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:9}
+.auth{background:#1d1d2b;padding:22px;border-radius:18px;width:88%;max-width:380px}
+.small{color:#bbb;font-size:14px;text-align:center}
+.hidden{display:none}
+.price{color:#ffc107;font-size:22px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>DUBEY STORE</h1><div id="userInfo" class="small"></div></header>
+
+<div id="authBox"><div class="auth">
+<h2 id="authTitle">Login</h2>
+<input id="name" placeholder="Name (sirf Sign Up me)">
+<input id="phone" placeholder="Phone / WhatsApp Number (sirf Sign Up me)">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="authAction()" id="authBtn">Login</button>
+<p class="small" onclick="toggleAuth()" style="cursor:pointer;color:#ffc107" id="toggleText">Account nahi hai? Sign Up karo</p>
+<p id="authMsg" class="small"></p>
+</div></div>
+
+<div class="wrap">
+<div id="home">
+<div class="grid">
+<div class="card" onclick="showPlans('Subscription')">🎬<br>Subscription</div>
+<div class="card" onclick="showPlans('Recharge')">📱<br>Recharge</div>
+<div class="card" onclick="showPlans('Social Media')">📸<br>Social Media</div>
+<div class="card" onclick="showPlans('Game')">🎮<br>Game</div>
+</div>
+<button onclick="showHistory()">Mere Orders</button>
+<button onclick="logout()">Logout</button>
+<div id="adminBox" class="box hidden">
+<h3>Admin Panel</h3>
+<input id="searchCode" placeholder="User ID likho, eg DS1001">
+<button onclick="searchUser()">Search User</button>
+<div id="adminResult"></div>
+</div>
+</div>
+<div id="content"></div>
+</div>
+
+<script>
+// ===== YAHAN APNA DALO =====
+const SUPABASE_URL = "https://iqfvbrplbxrwsapuwmqx.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_eroqsIrrwA9D186eNIh3Yw_t1KuSAjS";
+const ADMIN_EMAIL = "gamerzpie095@gmail.com";
+const UPI_ID = "9170522617@ptaxis";
+// ===========================
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let isSignup=false, currentUser=null, profile=null, selected=null;
+
+const PLANS=[
+{cat:"Subscription",name:"Netflix 1 Month",price:149},
+{cat:"Subscription",name:"Prime Video 1 Month",price:99},
+{cat:"Subscription",name:"YouTube Premium 1 Month",price:79},
+{cat:"Recharge",name:"Airtel Recharge",price:239},
+{cat:"Recharge",name:"Jio Recharge",price:239},
+{cat:"Recharge",name:"Vi Recharge",price:239},
+{cat:"Social Media",name:"Instagram Followers 1000",price:99},
+{cat:"Social Media",name:"Instagram Likes 1000",price:49},
+{cat:"Social Media",name:"YouTube Subscribers 1000",price:299},
+{cat:"Game",name:"BGMI UC",price:75},
+{cat:"Game",name:"Free Fire Diamonds",price:80},
+{cat:"Game",name:"PUBG UC",price:75}
+];
+
+function toggleAuth(){isSignup=!isSignup;
+authTitle.innerText=isSignup?"Sign Up":"Login";
+authBtn.innerText=isSignup?"Sign Up":"Login";
+toggleText.innerText=isSignup?"Account hai? Login karo":"Account nahi hai? Sign Up karo";}
+
+async function authAction(){
+let em=email.value.trim(), ps=password.value;
+if(isSignup){
+localStorage.setItem("pendingProfile",JSON.stringify({name:name.value,phone:phone.value,email:em}));
+let {error}=await db.auth.signUp({email:em,password:ps});
+authMsg.innerText=error?error.message:"Sign Up ho gaya, ab Login karo"; if(!error)toggleAuth();
+}else{
+let {error}=await db.auth.signInWithPassword({email:em,password:ps});
+if(error)authMsg.innerText=error.message; else loadUser();
+}}
+
+async function loadUser(){
+let {data}=await db.auth.getUser(); currentUser=data.user;
+if(!currentUser)return;
+let p=JSON.parse(localStorage.getItem("pendingProfile")||"{}");
+await db.from("profiles").upsert({id:currentUser.id,name:p.name||"",phone:p.phone||"",email:currentUser.email},{onConflict:"id",ignoreDuplicates:true});
+let {data:prof}=await db.from("profiles").select("*").eq("id",currentUser.id).single();
+profile=prof;
+authBox.style.display="none";
+userInfo.innerText="User ID: "+(profile?profile.user_code:"")+" | "+currentUser.email;
+if(currentUser.email===ADMIN_EMAIL)adminBox.classList.remove("hidden");
+}
+loadUser();
+
+function showPlans(cat){
+content.innerHTML="<h2>"+cat+"</h2>"+PLANS.filter(p=>p.cat===cat).map((p,i)=>
+`<div class="plan"><b>${p.name}</b><div class="price">₹${p.price}</div>
+<button onclick='selectPlan(${JSON.stringify(p)})'>Select Karo</button></div>`).join("")+
+`<button onclick="content.innerHTML=''">Wapas</button>`;
+window.scrollTo(0,document.body.scrollHeight);
+}
+
+function selectPlan(p){selected=p;
+let extra="";
+if(p.cat==="Recharge")extra=`<select id="f1"><option>Airtel</option><option>Jio</option><option>Vi</option><option>BSNL</option></select><input id="f2" placeholder="Recharge wala Phone Number">`;
+else if(p.cat==="Social Media")extra=`<input id="f1" placeholder="Username / Profile Link">`;
+else if(p.cat==="Game")extra=`<input id="f1" placeholder="Game UID">`;
+else extra=`<input id="f1" placeholder="Apna Email / ID">`;
+content.innerHTML=`<div class="box"><h3>${p.name}</h3><div class="price">₹${p.price}</div>${extra}
+<p>Payment is UPI pe karo:</p><b>${UPI_ID}</b>
+<p class="small">QR photo baad me yaha lagegi</p>
+<input id="utr" placeholder="Payment ke baad UTR Number">
+<label>Payment Screenshot</label><input id="shot" type="file" accept="image/*">
+<button onclick="submitOrder()">Order Submit Karo</button>
+<p id="orderMsg" class="small"></p></div>`;
+}
+
+async function submitOrder(){
+orderMsg.innerText="Bhej raha hai, ruko...";
+let details=(document.getElementById("f1")?.value||"")+" "+(document.getElementById("f2")?.value||"");
+let file=shot.files[0], url="";
+if(file){
+let path=currentUser.id+"/"+Date.now()+"_"+file.name;
+let {error}=await db.storage.from("screenshots").upload(path,file);
+if(error){orderMsg.innerText=error.message;return;}
+url=db.storage.from("screenshots").getPublicUrl(path).data.publicUrl;
+}
+let {error}=await db.from("orders").insert({user_id:currentUser.id,user_code:profile.user_code,category:selected.cat,plan_name:selected.name,price:selected.price,details:details,utr:utr.value,screenshot_url:url,status:"Pending"});
+orderMsg.innerText=error?error.message:"Order mil gaya. Status: Pending";
+}
+
+async function showHistory(){
+let {data}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+content.innerHTML="<h2>Mere Orders</h2>"+(data||[]).map(o=>`<div class="plan"><b>${o.plan_name}</b><br>₹${o.price} | ${o.details}<br>UTR: ${o.utr}<br>Status: <b>${o.status}</b></div>`).join("");
+}
+
+async function searchUser(){
+let code=searchCode.value.trim();
+let {data:u}=await db.from("profiles").select("*").eq("user_code",code).single();
+if(!u){adminResult.innerHTML="User nahi mila";return;}
+let {data:orders}=await db.from("orders").select("*").eq("user_id",u.id).order("created_at",{ascending:false});
+adminResult.innerHTML=`<p><b>${u.user_code}</b><br>${u.name}<br>${u.email}<br>${u.phone}</p>`+(orders||[]).map(o=>`<div class="plan">${o.plan_name} ₹${o.price}<br>${o.details}<br>Status: ${o.status}</div>`).join("");
+}
+
+async function logout(){await db.auth.signOut();location.reload();}
+</script>
+</body>
+</html>
