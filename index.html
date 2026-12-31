@@ -165,3 +165,49 @@ async function logout(){await db.auth.signOut();location.reload();}
 </script>
 </body>
 </html>
+<script>
+PLANS.length=0;
+PLANS.push(
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹199 Plan",price:191,mrp:199,validity:"28 Days",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹219 Plan",price:211,mrp:219,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹349 Plan",price:341,mrp:349,validity:"28 Days",data:"1.5GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹379 Plan",price:371,mrp:379,validity:"28 Days",data:"2GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹399 Plan",price:391,mrp:399,validity:"28 Days",data:"2.5GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹449 Plan",price:441,mrp:449,validity:"28 Days",data:"4GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Airtel",name:"Airtel ₹979 Plan",price:971,mrp:979,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹239 Plan",price:231,mrp:239,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹299 Plan",price:291,mrp:299,validity:"28 Days",data:"1.5GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹319 Plan",price:311,mrp:319,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹349 Plan",price:341,mrp:349,validity:"28 Days",data:"2GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹579 Plan",price:571,mrp:579,validity:"56 Days",data:"1.5GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹629 Plan",price:621,mrp:629,validity:"56 Days",data:"2GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹799 Plan",price:791,mrp:799,validity:"84 Days",data:"1.5GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Jio",name:"Jio ₹859 Plan",price:851,mrp:859,validity:"84 Days",data:"2GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹185 Plan",price:177,mrp:185,validity:"As per plan",data:"As per plan",calls:"As per plan"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹224 Plan",price:216,mrp:224,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹232 Plan",price:224,mrp:232,validity:"As per plan",data:"As per plan",calls:"Unlimited"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹345 Plan",price:337,mrp:345,validity:"30 Days",data:"25GB Total",calls:"Unlimited"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹379 Plan",price:371,mrp:379,validity:"1 Month",data:"2GB/Day",calls:"Unlimited"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹470 Plan",price:462,mrp:470,validity:"84 Days",data:"Voice Only",calls:"Unlimited"},
+{cat:"Recharge",op:"Vi",name:"Vi ₹1849 Plan",price:1841,mrp:1849,validity:"365 Days",data:"Voice Only",calls:"Unlimited"}
+);
+function showPlans(cat,op){
+if(cat!=="Recharge"){
+content.innerHTML="<h2>"+cat+"</h2><div class='box' style='text-align:center'><h3>🚀 Coming Soon</h3><p>Jaldi aa raha hai, thoda intezaar karo.</p></div><button onclick=\"content.innerHTML=''\">Wapas</button>";
+window.scrollTo(0,document.body.scrollHeight);return;
+}
+if(!op){
+content.innerHTML="<h2>Recharge</h2><p>Apna operator chuno:</p>"
++"<button onclick=\"showPlans('Recharge','Airtel')\" style='background:#e40000;color:#fff;font-size:22px;font-weight:bold;padding:18px'>airtel</button>"
++"<button onclick=\"showPlans('Recharge','Jio')\" style='background:#0a2885;color:#fff;font-size:22px;font-weight:bold;padding:18px'>Jio</button>"
++"<button onclick=\"showPlans('Recharge','Vi')\" style='background:#ffc600;color:#e40000;font-size:22px;font-weight:bold;padding:18px'>Vi</button>"
++"<button onclick=\"content.innerHTML=''\">Wapas</button>";
+window.scrollTo(0,document.body.scrollHeight);return;
+}
+content.innerHTML="<h2>"+op+" Recharge Plans</h2>"
++PLANS.filter(p=>p.op===op).map(p=>`<div class="plan"><b>${p.name}</b><p class="small">Validity: ${p.validity} | Data: ${p.data} | Calls: ${p.calls}</p><div class="price">₹${p.price} <s style="color:#888;font-size:15px">₹${p.mrp}</s> <span style="color:green;font-size:15px">₹8 OFF</span></div><button onclick='selectPlan(${JSON.stringify(p)})'>Select Karo</button></div>`).join("")
++"<p class='small'>Note: Recharge benefits operator aur circle pe depend karte hain.</p>"
++"<button onclick=\"showPlans('Recharge')\">Wapas</button>";
+window.scrollTo(0,document.body.scrollHeight);
+}
+  </script>
