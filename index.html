@@ -27,8 +27,8 @@ input,select{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border-r
 
 <div id="authBox"><div class="auth">
 <h2 id="authTitle">Login</h2>
-<input id="name" placeholder="Name (sirf Sign Up me)">
-<input id="phone" placeholder="Phone / WhatsApp Number (sirf Sign Up me)">
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone / WhatsApp Number">
 <input id="email" placeholder="Email">
 <input id="password" type="password" placeholder="Password">
 <button onclick="authAction()" id="authBtn">Login</button>
@@ -133,9 +133,18 @@ content.innerHTML=`<div class="box"><h3>${p.name}</h3><div class="price">₹${p.
 <button onclick="submitOrder()">Order Submit Karo</button>
 <p id="orderMsg" class="small"></p></div>`;
 }
-
+function sendTelegram(msg){
+  const TOKEN = "9152649450:AAEqz_IRel3bP96gAGr8TNM3vUgQ4k4xUK4";
+  const CHAT_ID = "5735299456";
+  fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({chat_id: CHAT_ID, text: msg})
+  });
+  }
 async function submitOrder(){
-orderMsg.innerText="Bhej raha hai, ruko...";
+if(!error) sendTelegram("🔔 New Order!\nNaam: "+profile.name+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nPlan: "+selected.name+" ₹"+selected.price+"\nDetails: "+details+"\nUTR: "+utr.value);
+  orderMsg.innerText="ORDER DETAILS HAS BEEN SEND PLS WAIT...";
 let details=(document.getElementById("f1")?.value||"")+" "+(document.getElementById("f2")?.value||"");
 let file=shot.files[0], url="";
 if(file){
@@ -277,4 +286,3 @@ const file=document.querySelector("#content input[type=file]");
 if(file)file.before(qr);
 },300);
   </script>
-update profiles set name = 'Adarsh' where user_code = 'DS1005';
