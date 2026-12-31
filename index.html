@@ -206,5 +206,20 @@ adminResult.innerHTML=`<p><b>${u.user_code}</b><br>${u.name}<br>${u.email}<br>${
 }
 async function logout(){await db.auth.signOut();location.reload();}
 </script>
+<div id="supportBox">
+  <div id="supportMenu">
+    <a href="https://t.me/dubeystorebot" target="_blank">💬 Telegram Support</a>
+    <a href="mailto:p52595444@gmail.com?subject=Help%20%26%20Support%20-%20Dubey%20Store">✉️ Email Support</a>
+  </div>
+  <button id="supportBtn" onclick="document.getElementById('supportMenu').classList.toggle('show')">🎧 Help & Support</button>
+</div>
+<style>
+#supportBox{position:fixed;right:16px;bottom:16px;z-index:9999;font-family:sans-serif;text-align:right}
+#supportBtn{background:#229ED9;color:#fff;border:none;padding:13px 18px;border-radius:50px;font-size:15px;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.35);cursor:pointer}
+#supportMenu{display:none;background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.3);margin-bottom:10px;overflow:hidden;text-align:left}
+#supportMenu.show{display:block}
+#supportMenu a{display:block;padding:14px 18px;color:#111;text-decoration:none;font-size:15px;font-weight:600;border-bottom:1px solid #eee}
+#supportMenu a:active{background:#f0f0f0}
+</style>
 </body>
 </html>
