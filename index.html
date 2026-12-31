@@ -211,3 +211,23 @@ content.innerHTML="<h2>"+op+" Recharge Plans</h2>"
 window.scrollTo(0,document.body.scrollHeight);
 }
   </script>
+<script>
+new MutationObserver(()=>{
+const box=document.getElementById("content");
+if(!box||document.getElementById("upiQr"))return;
+if(!box.innerText.includes("9170522617@ptaxis"))return;
+const m=box.innerText.match(/₹\s*(\d+)/);
+if(!m)return;
+const amt=m[1];
+const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
+const d=document.createElement("div");
+d.id="upiQr";
+d.style.cssText="text-align:center;margin:15px 0";
+d.innerHTML="<p><b>QR Scan Karke ₹"+amt+" Pay Karo</b></p>"
++"<img src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi)+"' style='width:240px;height:240px;background:#fff;padding:8px;border-radius:10px'>"
++"<p class='small'>Dubey Store</p>"
++"<a href='"+upi+"'><button type='button'>UPI App Se Pay Karo ₹"+amt+"</button></a>";
+const target=[...box.querySelectorAll("p,div")].filter(e=>e.innerText&&e.innerText.includes("9170522617@ptaxis")).pop();
+if(target)target.after(d);else box.appendChild(d);
+}).observe(document.body,{childList:true,subtree:true});
+</script>
