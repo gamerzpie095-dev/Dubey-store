@@ -231,3 +231,20 @@ const target=[...box.querySelectorAll("p,div")].filter(e=>e.innerText&&e.innerTe
 if(target)target.after(d);else box.appendChild(d);
 }).observe(document.body,{childList:true,subtree:true});
 </script>
+<script>
+setInterval(()=>{
+const box=document.getElementById("content");
+const qr=document.getElementById("upiQr");
+if(!box||!qr)return;
+const m=box.innerText.match(/Price[^₹]*₹\s*(\d+)/i);
+if(!m||qr.dataset.amt===m[1])return;
+const amt=m[1];
+qr.dataset.amt=amt;
+const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
+qr.querySelector("img").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi);
+qr.querySelector("p").innerHTML="<b>QR Scan Karke ₹"+amt+" Pay Karo</b>";
+const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="UPI App Se Pay Karo ₹"+amt;
+const file=box.querySelector("input[type=file]");
+if(file)file.before(qr);
+},500);
+</script>
