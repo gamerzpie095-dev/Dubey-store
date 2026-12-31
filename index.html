@@ -248,3 +248,18 @@ const file=box.querySelector("input[type=file]");
 if(file)file.before(qr);
 },500);
 </script>
+<script>
+setInterval(()=>{
+const box=document.getElementById("content");
+const qr=document.getElementById("upiQr");
+if(!box||!qr||qr.dataset.fixed)return;
+const amounts=[...box.innerText.matchAll(/₹\s*(\d+)/g)].map(x=>x[1]);
+if(amounts.length<2)return;
+const amt=amounts[1];
+qr.dataset.fixed=amt;
+const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
+qr.querySelector("img").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi);
+qr.querySelector("p").innerHTML="<b>QR Scan Karke ₹"+amt+" Pay Karo</b>";
+const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="UPI App Se Pay Karo ₹"+amt;
+},500);
+</script>
