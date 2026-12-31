@@ -155,7 +155,7 @@ url=db.storage.from("screenshots").getPublicUrl(path).data.publicUrl;
 let {error}=await db.from("orders").insert({user_id:currentUser.id,user_code:profile.user_code,category:selected.cat,plan_name:selected.name,price:selected.price,details:details,utr:utr.value,screenshot_url:url,status:"Pending"});
 orderMsg.innerText=error?error.message:"Order mil gaya. Status: Pending";
 if(!error) sendTelegram("🔔 New Order!\nNaam: "+profile.name+"\nUser ID: "+profile.user_code+"\nPhone: "+profile.phone+"\nPlan: "+selected.name+" ₹"+selected.price+"\nDetails: "+details+"\nUTR: "+utr.value);
-
+}
 async function showHistory(){
 let {data}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
 content.innerHTML="<h2>Mere Orders</h2>"+(data||[]).map(o=>`<div class="plan"><b>${o.plan_name}</b><br>₹${o.price} | ${o.details}<br>UTR: ${o.utr}<br>Status: <b>${o.status}</b></div>`).join("");
