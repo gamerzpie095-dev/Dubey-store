@@ -1,5 +1,54 @@
 <!DOCTYPE html>
 <html lang="hi">
+  <style>
+body{
+  background:linear-gradient(135deg,#0f0c29,#1a1a40,#0f3460,#0f0c29) !important;
+  background-size:300% 300% !important;
+  animation:bgMove 12s ease infinite;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+h1,h2{
+  background:linear-gradient(90deg,#f5c518,#ff6ec7,#00d4ff,#f5c518);
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shineText 4s linear infinite;
+}
+@keyframes shineText{
+  to{background-position:300% center}
+}
+div[onclick],button,a{
+  animation:fadeUp .6s ease both;
+  transition:transform .15s ease;
+}
+div[onclick]:active,button:active,a:active{
+  transform:scale(.95);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+button{
+  position:relative;
+  overflow:hidden;
+}
+button::after{
+  content:"";
+  position:absolute;
+  top:0;left:-80%;
+  width:50%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:btnShine 2.5s infinite;
+}
+@keyframes btnShine{
+  to{left:130%}
+}
+                                      </style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,24 +76,24 @@ input,select{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border-r
 
 <div id="authBox"><div class="auth">
 <h2 id="authTitle">Login</h2>
-<input id="name" placeholder="Name">
-<input id="phone" placeholder="Phone / WhatsApp Number">
-<input id="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+<input id="name" placeholder="NAME">
+<input id="phone" placeholder="PHONE / WHATSAPP NUMBER (ORDER DETAILS SEND)">
+<input id="email" placeholder="EMAIL ID (ONLY FOR ORDER DETAILS)">
+<input id="password" type="password" placeholder="PASSWORD MIN 6 DIGHT">
 <button onclick="authAction()" id="authBtn">Login</button>
-<p class="small" onclick="toggleAuth()" style="cursor:pointer;color:#ffc107" id="toggleText">Account nahi hai? Sign Up karo</p>
+<p class="small" onclick="toggleAuth()" style="cursor:pointer;color:#ffc107" id="toggleText"> NO ACCOUNT? SIGN UP </p>
 <p id="authMsg" class="small"></p>
 </div></div>
 
 <div class="wrap">
 <div id="home">
 <div class="grid">
-<div class="card" onclick="showPlans('Subscription')">🎬<br>Subscription</div>
-<div class="card" onclick="showPlans('Recharge')">📱<br>Recharge</div>
-<div class="card" onclick="showPlans('Social Media')">📸<br>Social Media</div>
-<div class="card" onclick="showPlans('Game')">🎮<br>Game</div>
+<div class="card" onclick="showPlans('Subscription')">🎬<br>SUBSCRIPTION</div>
+<div class="card" onclick="showPlans('Recharge')">📱<br>RECHARGE</div>
+<div class="card" onclick="showPlans('Social Media')">📸<br>SOCIAL MEDIA</div>
+<div class="card" onclick="showPlans('Game')">🎮<br>GAME</div>
 </div>
-<button onclick="showHistory()">Mere Orders</button>
+<button onclick="showHistory()">Order History</button>
 <button onclick="logout()">Logout</button>
 <div id="adminBox" class="box hidden">
 <h3>Admin Panel</h3>
@@ -85,7 +134,7 @@ const PLANS=[
 function toggleAuth(){isSignup=!isSignup;
 authTitle.innerText=isSignup?"Sign Up":"Login";
 authBtn.innerText=isSignup?"Sign Up":"Login";
-toggleText.innerText=isSignup?"Account hai? Login karo":"Account nahi hai? Sign Up karo";}
+toggleText.innerText=isSignup?"Account hai? Login karo":"NO ACCOUNT? SIGH UP";}
 
 async function authAction(){
 let em=email.value.trim(), ps=password.value;
@@ -201,21 +250,21 @@ PLANS.push(
 );
 function showPlans(cat,op){
 if(cat!=="Recharge"){
-content.innerHTML="<h2>"+cat+"</h2><div class='box' style='text-align:center'><h3>🚀 Coming Soon</h3><p>Jaldi aa raha hai, thoda intezaar karo.</p></div><button onclick=\"content.innerHTML=''\">Wapas</button>";
+content.innerHTML="<h2>"+cat+"</h2><div class='box' style='text-align:center'><h3>🚀 Coming Soon</h3><p>YOUR SELECTED SECTION ADD SOON.</p></div><button onclick=\"content.innerHTML=''\">BACK</BUTTON>";
 window.scrollTo(0,document.body.scrollHeight);return;
 }
 if(!op){
 content.innerHTML="<h2>Recharge</h2><p>Apna operator chuno:</p>"
-+"<button onclick=\"showPlans('Recharge','Airtel')\" style='background:#e40000;color:#fff;font-size:22px;font-weight:bold;padding:18px'>airtel</button>"
-+"<button onclick=\"showPlans('Recharge','Jio')\" style='background:#0a2885;color:#fff;font-size:22px;font-weight:bold;padding:18px'>Jio</button>"
++"<button onclick=\"showPlans('Recharge','Airtel')\" style='background:#e40000;color:#fff;font-size:22px;font-weight:bold;padding:18px'>AIRTEL</button>"
++"<button onclick=\"showPlans('Recharge','Jio')\" style='background:#0a2885;color:#fff;font-size:22px;font-weight:bold;padding:18px'>JIO</button>"
 +"<button onclick=\"showPlans('Recharge','Vi')\" style='background:#ffc600;color:#e40000;font-size:22px;font-weight:bold;padding:18px'>Vi</button>"
-+"<button onclick=\"content.innerHTML=''\">Wapas</button>";
-window.scrollTo(0,document.body.scrollHeight);return;
++"<button onclick=\"content.innerHTML=''\">BACK</BUTTON>";
+window.scrollTo(0,document.body.scrollHeight); RETURN;
 }
 content.innerHTML="<h2>"+op+" Recharge Plans</h2>"
 +PLANS.filter(p=>p.op===op).map(p=>`<div class="plan"><b>${p.name}</b><p class="small">Validity: ${p.validity} | Data: ${p.data} | Calls: ${p.calls}</p><div class="price">₹${p.price} <s style="color:#888;font-size:15px">₹${p.mrp}</s> <span style="color:green;font-size:15px">₹8 OFF</span></div><button onclick='selectPlan(${JSON.stringify(p)})'>Select Karo</button></div>`).join("")
 +"<p class='small'>Note: Recharge benefits operator aur circle pe depend karte hain.</p>"
-+"<button onclick=\"showPlans('Recharge')\">Wapas</button>";
++"<button onclick=\"showPlans('Recharge')\">BACK</BUTTON>";
 window.scrollTo(0,document.body.scrollHeight);
 }
   </script>
@@ -227,14 +276,14 @@ if(!box.innerText.includes("9170522617@ptaxis"))return;
 const m=box.innerText.match(/₹\s*(\d+)/);
 if(!m)return;
 const amt=m[1];
-const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
+const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("DUBEY Store Recharge");
 const d=document.createElement("div");
 d.id="upiQr";
 d.style.cssText="text-align:center;margin:15px 0";
 d.innerHTML="<p><b>QR Scan Karke ₹"+amt+" Pay Karo</b></p>"
 +"<img src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi)+"' style='width:240px;height:240px;background:#fff;padding:8px;border-radius:10px'>"
 +"<p class='small'>Dubey Store</p>"
-+"<a href='"+upi+"'><button type='button'>UPI App Se Pay Karo ₹"+amt+"</button></a>";
++"<a href='"+upi+"'><button type='button'>SELECT YOUR UPI APP₹"+amt+"</button></a>";
 const target=[...box.querySelectorAll("p,div")].filter(e=>e.innerText&&e.innerText.includes("9170522617@ptaxis")).pop();
 if(target)target.after(d);else box.appendChild(d);
 }).observe(document.body,{childList:true,subtree:true});
@@ -248,10 +297,10 @@ const m=box.innerText.match(/Price[^₹]*₹\s*(\d+)/i);
 if(!m||qr.dataset.amt===m[1])return;
 const amt=m[1];
 qr.dataset.amt=amt;
-const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("Dubey Store")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey Store Recharge");
+const upi="upi://pay?pa=9170522617@ptaxis&pn="+encodeURIComponent("DUBEY STORE")+"&am="+amt+"&cu=INR&tn="+encodeURIComponent("Dubey STORE RECHARGE");
 qr.querySelector("img").src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(upi);
-qr.querySelector("p").innerHTML="<b>QR Scan Karke ₹"+amt+" Pay Karo</b>";
-const a=qr.querySelector("a");a.href=upi;a.querySelector("button").innerText="UPI App Se Pay Karo ₹"+amt;
+qr.querySelector("p").innerHTML="<b>QR SCAN QR ₹"+amt+" PAY </b>";
+const a=qr.querySelector("a");a.href=upi;a.querySelector("BUTTON").innerText="SELECT YOUR UPI APP₹"+amt;
 const file=box.querySelector("input[type=file]");
 if(file)file.before(qr);
 },500);
